@@ -51,6 +51,13 @@ export default function App() {
     setSeed(randomSeed())
   }
 
+  function handleReset() {
+    setPlayer('')
+    setGoal('')
+    setReward('')
+    setSeed(randomSeed())
+  }
+
   function handlePrint() {
     window.print()
   }
@@ -132,6 +139,10 @@ export default function App() {
               placeholder="A boon, fairly earned…"
             />
           </div>
+
+          <button type="button" className="bcf-reset" onClick={handleReset}>
+            Reset fields
+          </button>
 
           <div className="bcf-field">
             <label id="mode-label">Stain</label>

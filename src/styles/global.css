@@ -190,6 +190,23 @@ button.bcf-primary:hover {
   background: #a02626;
 }
 
+button.bcf-reset {
+  background: transparent;
+  border-color: transparent;
+  color: var(--bcf-app-muted);
+  padding: 0.2rem 0;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--bcf-app-line);
+}
+
+button.bcf-reset:hover {
+  background: transparent;
+  color: var(--bcf-app-text);
+  text-decoration-color: var(--bcf-accent);
+}
+
 .bcf-toggle-group {
   display: inline-flex;
   border: 1px solid var(--bcf-app-line);
