@@ -1,0 +1,265 @@
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/IMFellEnglish-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/IMFellEnglish-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'UnifrakturCook';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/UnifrakturCook-Bold.woff2') format('woff2');
+}
+
+:root {
+  --bcf-paper: #f5f1e8;
+  --bcf-ink: #111111;
+  --bcf-app-bg: #14100e;
+  --bcf-app-panel: #1c1613;
+  --bcf-app-line: #3a2f28;
+  --bcf-app-text: #e6ddd0;
+  --bcf-app-muted: #9c8f80;
+  --bcf-accent: #8a1f1f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bcf-app-bg);
+  color: var(--bcf-app-text);
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* ---------- App shell ---------- */
+
+.bcf-app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.25rem 4rem;
+  gap: 2rem;
+}
+
+.bcf-title {
+  text-align: center;
+  margin: 0;
+}
+
+.bcf-title h1 {
+  font-family: 'UnifrakturCook', serif;
+  font-weight: 700;
+  font-size: 2.6rem;
+  margin: 0 0 0.15em;
+  letter-spacing: 0.02em;
+  color: var(--bcf-app-text);
+}
+
+.bcf-title p {
+  margin: 0;
+  color: var(--bcf-app-muted);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.bcf-credit {
+  margin-top: 0.5rem !important;
+  font-size: 0.8rem;
+}
+
+.bcf-credit a {
+  color: var(--bcf-app-muted);
+  text-decoration-color: var(--bcf-app-line);
+}
+
+.bcf-credit a:hover {
+  color: var(--bcf-app-text);
+  text-decoration-color: var(--bcf-accent);
+}
+
+.bcf-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 68rem;
+}
+
+/* ---------- Controls panel ---------- */
+
+.bcf-panel {
+  background: var(--bcf-app-panel);
+  border: 1px solid var(--bcf-app-line);
+  border-radius: 4px;
+  padding: 1.5rem;
+  width: 22rem;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bcf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bcf-field label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--bcf-app-muted);
+}
+
+.bcf-field textarea,
+.bcf-field input[type='text'],
+.bcf-field input[type='number'],
+.bcf-field select {
+  background: #0f0c0a;
+  border: 1px solid var(--bcf-app-line);
+  color: var(--bcf-app-text);
+  padding: 0.55rem 0.65rem;
+  border-radius: 3px;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.bcf-field textarea:focus,
+.bcf-field input:focus,
+.bcf-field select:focus,
+button:focus-visible {
+  outline: 2px solid var(--bcf-accent);
+  outline-offset: 1px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--bcf-app-line);
+  background: #2a201b;
+  color: var(--bcf-app-text);
+  padding: 0.55rem 0.9rem;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+button:hover {
+  background: #362822;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.bcf-primary {
+  background: var(--bcf-accent);
+  border-color: var(--bcf-accent);
+  color: #fbeeee;
+}
+
+button.bcf-primary:hover {
+  background: #a02626;
+}
+
+.bcf-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--bcf-app-line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bcf-toggle-group button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  flex: 1;
+}
+
+.bcf-toggle-group button[aria-pressed='true'] {
+  background: var(--bcf-accent);
+  color: #fbeeee;
+}
+
+.bcf-export-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--bcf-app-line);
+}
+
+.bcf-hint {
+  font-size: 0.8rem;
+  color: var(--bcf-app-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ---------- Card preview stage ---------- */
+
+.bcf-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bcf-card-shadow {
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+}
+
+.barovia-card {
+  display: block;
+  width: min(80vw, 320px);
+  height: auto;
+  background: var(--bcf-paper);
+}
+
+.bcf-seed-note {
+  color: var(--bcf-app-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Card internal typography is rendered as native SVG <text> (see Card.tsx)
+   rather than HTML, so no CSS classes are needed for it here — the SVG
+   carries font-family/size/spacing as presentation attributes directly,
+   which keeps it self-contained for PNG/SVG export too. */
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,32 @@
+/* Exact-size printing: hide everything except the card SVG, then let App.tsx
+   inject the current card size (mm) as an inline <style>@page{}</style>
+   since the target size is a runtime choice (Tarot vs Poker), not static. */
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .barovia-card,
+  .barovia-card * {
+    visibility: visible;
+  }
+
+  .barovia-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+
+  .bcf-card-shadow {
+    filter: none;
+  }
+}
