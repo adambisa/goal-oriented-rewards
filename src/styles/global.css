@@ -191,20 +191,11 @@ button.bcf-primary:hover {
 }
 
 button.bcf-reset {
-  background: transparent;
-  border-color: transparent;
-  color: var(--bcf-app-muted);
-  padding: 0.2rem 0;
-  align-self: flex-start;
-  font-size: 0.85rem;
-  text-decoration: underline;
-  text-decoration-color: var(--bcf-app-line);
+  width: 100%;
 }
 
 button.bcf-reset:hover {
-  background: transparent;
-  color: var(--bcf-app-text);
-  text-decoration-color: var(--bcf-accent);
+  border-color: var(--bcf-app-muted);
 }
 
 .bcf-toggle-group {
